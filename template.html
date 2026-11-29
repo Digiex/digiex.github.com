@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digiex on GitHub: open source projects</title>
+  <meta name="description" content="Open source projects from Digiex, the technology and gaming community at digiex.net: Xbox 360 homebrew, tools and libraries, with their documentation.">
+  <link rel="canonical" href="https://digiex.github.io/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1e7cb3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digiex on GitHub">
+  <meta property="og:description" content="Open source projects from the Digiex community, with their documentation.">
+  <meta property="og:url" content="https://digiex.github.io/">
+  <meta property="og:image" content="https://digiex.github.io/assets/apple-touch-icon.png">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <script type="application/ld+json">{{structured}}</script>
+  <style>
+    /* Metro, as digiex.net is: flat colour, square tiles, no rounding. */
+    :root {
+      --page: #14181a;
+      --panel: #202528;
+      --panel-2: #2d3439;
+      --panel-3: #3a4247;
+      --line: #2f373c;
+      --text: #e3e6e8;
+      --muted: #9aa5ad;
+      --blue: #1e7cb3;
+      --blue-hi: #2b8fca;
+      --link: #8fd1ff;
+      --max: 1180px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--page); color: var(--text);
+      font: 15px/1.6 "Segoe UI", "Open Sans", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* Header: the logo tile and square tiles, as digiex.net's. */
+    header.top { padding: 20px 0 10px; }
+    .tiles { display: grid; grid-template-columns: 1fr repeat(3, 96px); gap: 10px; }
+    .tile {
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 96px;
+      padding: 12px; color: #fff; background: var(--blue); transition: background .12s;
+    }
+    .tile:hover { text-decoration: none; background: var(--blue-hi); }
+    .tile.grey { background: var(--panel-2); }
+    .tile.grey:hover { background: var(--panel-3); }
+    .tile svg { width: 34px; height: 34px; align-self: center; margin-top: 6px; }
+    .tile .label { font-size: 13.5px; font-weight: 600; }
+    .tile.logo { flex-direction: row; align-items: center; justify-content: flex-start; padding: 14px 18px; }
+    .tile.logo img { height: 62px; width: auto; display: block; }
+    .subnav { display: flex; flex-wrap: wrap; background: var(--panel); margin-top: 10px; }
+    .subnav a { color: #fff; padding: 8px 12px; font-size: 13.5px; }
+    .subnav a:hover { background: var(--panel-2); text-decoration: none; }
+
+    /* Intro */
+    .intro { margin: 10px 0 0; background: var(--panel); display: grid; grid-template-columns: 6px 1fr; }
+    .intro::before { content: ""; background: var(--blue); }
+    .intro-body { padding: 26px 28px 28px; }
+    .intro h1 { font-size: clamp(28px, 4.2vw, 42px); font-weight: 300; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .intro h1 strong { font-weight: 600; color: #fff; }
+    .intro p { color: var(--muted); font-size: 16px; max-width: 46em; margin: 0 0 20px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .button {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; font-weight: 600; font-size: 14px;
+      color: #fff; background: var(--panel-2); transition: background .12s; position: relative; z-index: 1;
+    }
+    .button:hover { text-decoration: none; background: var(--panel-3); }
+    .button.primary { background: var(--blue); }
+    .button.primary:hover { background: var(--blue-hi); }
+
+    /* Blocks with a blue header bar, as digiex.net's. */
+    .block { margin-top: 20px; background: var(--panel); }
+    .block-header {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      background: var(--blue); color: #fff; padding: 9px 14px;
+    }
+    .block-header h2 { margin: 0; font-size: 16px; font-weight: 600; }
+    .block-header .count { font-size: 13px; color: #d6ecfa; }
+    .block-body { padding: 14px; }
+
+    /* Project tiles */
+    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .project { position: relative; display: flex; flex-direction: column; background: var(--panel-2); transition: background .12s; }
+    .project:hover { background: var(--panel-3); }
+    .project-link { position: absolute; inset: 0; z-index: 0; }
+    .project-art {
+      height: 150px; display: flex; align-items: flex-end; padding: 12px 14px; background: var(--tile);
+      position: relative; overflow: hidden;
+    }
+    .project-art span { font-size: 30px; font-weight: 300; line-height: 1.1; color: #fff; word-break: break-word; }
+    .project-art.pictured { padding: 0; background: #000; }
+    .project-art.pictured img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: opacity .12s; }
+    .project:hover .project-art.pictured img { opacity: .9; }
+    .project-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .project h3 { margin: 0; font-size: 19px; font-weight: 600; word-break: break-word; }
+    .project p { margin: 0; color: var(--muted); flex: 1; }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+    .lang { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; display: inline-block; }
+    .project .actions { margin-top: 4px; }
+    .project .button { background: var(--panel); }
+    .project .button:hover { background: var(--page); }
+    .project .button.primary { background: var(--blue); }
+    .project .button.primary:hover { background: var(--blue-hi); }
+
+    /* Other repositories */
+    .others { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0 24px; }
+    .others li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+    .others a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; }
+    .others a:hover .name { color: var(--link); text-decoration: underline; }
+    .others .desc { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+    .others .desc:empty { display: none; }
+    .others .meta { grid-row: 1; grid-column: 2; font-size: 12.5px; }
+    .tag { font-size: 11px; font-weight: 600; color: #fff; background: var(--panel-3); padding: 0 6px; text-transform: lowercase; }
+
+    /* Community band */
+    .band { margin-top: 20px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: var(--blue); padding: 20px 24px; }
+    .band h2 { margin: 0 0 2px; font-size: 20px; font-weight: 600; color: #fff; }
+    .band p { margin: 0; color: #d6ecfa; }
+    .band .button { background: #fff; color: var(--blue); }
+    .band .button:hover { background: #e6f3fb; }
+
+    footer { padding: 18px 0 36px; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 10px; }
+      header.top { padding-top: 10px; }
+      .tiles { grid-template-columns: repeat(3, 1fr); }
+      .tile.logo { grid-column: 1 / -1; }
+      .tile.logo img { height: 52px; }
+      .tile { min-height: 84px; }
+      .intro-body { padding: 20px 18px 22px; }
+      .projects, .others { grid-template-columns: 1fr; }
+      .band { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tile, .project, .button, .project-art img { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="tiles">
+        <a class="tile logo" href="https://digiex.net/" aria-label="Digiex: digiex.net">
+          <img src="assets/digiex-logo.png" alt="Digiex: feed your mind" width="165" height="62">
+        </a>
+        <a class="tile grey" href="#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg>
+          <span class="label">Projects</span>
+        </a>
+        <a class="tile" href="https://github.com/Digiex">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span class="label">GitHub</span>
+        </a>
+        <a class="tile" href="https://digiex.net/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8m-3.5-3.5L16 12l-3.5 3.5"/></svg>
+          <span class="label">digiex.net</span>
+        </a>
+      </div>
+      <nav class="subnav" aria-label="This page">
+        <a href="#projects">Projects</a>
+        <a href="#repositories">Repositories</a>
+        <a href="https://digiex.net/">Forums</a>
+        <a href="https://github.com/Digiex">GitHub organisation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div class="intro-body">
+        <h1>Open source from <strong>Digiex</strong>: homebrew, tools and libraries.</h1>
+        <p>Digiex is a technology and gaming community, around since 2004. These are the projects its members build and share: each with its documentation here, and its source on GitHub.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Browse the projects</a>
+          <a class="button" href="https://digiex.net/">Visit digiex.net</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="block" id="projects">
+      <div class="block-header">
+        <h2>Projects</h2>
+        <span class="count">{{project_count}} with documentation</span>
+      </div>
+      <div class="block-body">
+        <div class="projects">{{projects}}
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="repositories">
+      <div class="block-header">
+        <h2>More repositories</h2>
+        <span class="count">{{other_count}} on GitHub</span>
+      </div>
+      <div class="block-body">
+        <ul class="others">{{others}}
+        </ul>
+      </div>
+    </section>
+
+    <div class="band">
+      <div>
+        <h2>Join the community</h2>
+        <p>Questions, ideas and downloads live on the Digiex forums, where each project has its thread.</p>
+      </div>
+      <a class="button" href="https://digiex.net/">digiex.net</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; Digiex &middot; <a href="https://digiex.net/">digiex.net</a> &middot; <a href="https://github.com/Digiex">github.com/Digiex</a></span>
+      <span>Built from the Digiex organisation's repositories on {{built}}</span>
+    </div>
+  </footer>
+</body>
+</html>
