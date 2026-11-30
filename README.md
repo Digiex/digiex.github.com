@@ -13,6 +13,7 @@ It's built from the organisation's public repositories by `build.py`:
 - **`llms.txt`** ([llmstxt.org](https://llmstxt.org/)): the projects and their docs, for language models and agents.
 
 The page itself is `template.html`, styled after [digiex.net](https://digiex.net/): Metro, flat colour and square tiles.
+It follows the browser's light or dark setting, and a toggle in the menu picks one (remembered in the browser).
 
 ## Building
 

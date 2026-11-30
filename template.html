@@ -16,6 +16,10 @@
   <meta property="og:image" content="https://digiex.github.io/assets/apple-touch-icon.png">
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <script type="application/ld+json">{{structured}}</script>
+  <script>
+    // The theme picked with the toggle (light or dark), else the browser's.
+    try { var t = localStorage.getItem("digiex-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <style>
     /* Metro, as digiex.net is: flat colour, square tiles, no rounding. */
     :root {
@@ -29,8 +33,20 @@
       --blue: #1e7cb3;
       --blue-hi: #2b8fca;
       --link: #8fd1ff;
+      --strong: #fff;
       --max: 1180px;
       color-scheme: dark;
+    }
+    /* Light: the browser's choice (automatic), or picked with the toggle. */
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --page: #eef1f3; --panel: #fff; --panel-2: #e3e8eb; --panel-3: #d2d9de; --line: #dde3e7;
+        --text: #1c2327; --muted: #56636c; --link: #13689e; --strong: #0f1417; color-scheme: light;
+      }
+    }
+    :root[data-theme="light"] {
+      --page: #eef1f3; --panel: #fff; --panel-2: #e3e8eb; --panel-3: #d2d9de; --line: #dde3e7;
+      --text: #1c2327; --muted: #56636c; --link: #13689e; --strong: #0f1417; color-scheme: light;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -40,7 +56,7 @@
     }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 
     /* Header: the logo tile and square tiles, as digiex.net's. */
@@ -51,31 +67,37 @@
       padding: 12px; color: #fff; background: var(--blue); transition: background .12s;
     }
     .tile:hover { text-decoration: none; background: var(--blue-hi); }
-    .tile.grey { background: var(--panel-2); }
+    .tile.grey { background: var(--panel-2); color: var(--strong); }
     .tile.grey:hover { background: var(--panel-3); }
     .tile svg { width: 34px; height: 34px; align-self: center; margin-top: 6px; }
     .tile .label { font-size: 13.5px; font-weight: 600; }
     .tile.logo { flex-direction: row; align-items: center; justify-content: flex-start; padding: 14px 18px; }
     .tile.logo img { height: 62px; width: auto; display: block; }
     .subnav { display: flex; flex-wrap: wrap; background: var(--panel); margin-top: 10px; }
-    .subnav a { color: #fff; padding: 8px 12px; font-size: 13.5px; }
+    .subnav a { color: var(--strong); padding: 8px 12px; font-size: 13.5px; }
     .subnav a:hover { background: var(--panel-2); text-decoration: none; }
+    .theme-toggle {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0;
+      background: none; color: var(--strong); font: inherit; font-size: 13.5px; cursor: pointer;
+    }
+    .theme-toggle:hover { background: var(--panel-2); }
+    .theme-toggle svg { width: 16px; height: 16px; }
 
     /* Intro */
     .intro { margin: 10px 0 0; background: var(--panel); display: grid; grid-template-columns: 6px 1fr; }
     .intro::before { content: ""; background: var(--blue); }
     .intro-body { padding: 26px 28px 28px; }
     .intro h1 { font-size: clamp(28px, 4.2vw, 42px); font-weight: 300; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
-    .intro h1 strong { font-weight: 600; color: #fff; }
+    .intro h1 strong { font-weight: 600; color: var(--strong); }
     .intro p { color: var(--muted); font-size: 16px; max-width: 46em; margin: 0 0 20px; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .button {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; font-weight: 600; font-size: 14px;
-      color: #fff; background: var(--panel-2); transition: background .12s; position: relative; z-index: 1;
+      color: var(--strong); background: var(--panel-2); transition: background .12s; position: relative; z-index: 1;
     }
     .button:hover { text-decoration: none; background: var(--panel-3); }
-    .button.primary { background: var(--blue); }
+    .button.primary { background: var(--blue); color: #fff; }
     .button.primary:hover { background: var(--blue-hi); }
 
     /* Blocks with a blue header bar, as digiex.net's. */
@@ -110,18 +132,18 @@
     .project .actions { margin-top: 4px; }
     .project .button { background: var(--panel); }
     .project .button:hover { background: var(--page); }
-    .project .button.primary { background: var(--blue); }
+    .project .button.primary { background: var(--blue); color: #fff; }
     .project .button.primary:hover { background: var(--blue-hi); }
 
     /* Other repositories */
     .others { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0 24px; }
     .others li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
-    .others a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; }
+    .others a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--strong); }
     .others a:hover .name { color: var(--link); text-decoration: underline; }
     .others .desc { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
     .others .desc:empty { display: none; }
     .others .meta { grid-row: 1; grid-column: 2; font-size: 12.5px; }
-    .tag { font-size: 11px; font-weight: 600; color: #fff; background: var(--panel-3); padding: 0 6px; text-transform: lowercase; }
+    .tag { font-size: 11px; font-weight: 600; color: var(--strong); background: var(--panel-3); padding: 0 6px; text-transform: lowercase; }
 
     /* Community band */
     .band { margin-top: 20px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; background: var(--blue); padding: 20px 24px; }
@@ -144,7 +166,7 @@
       .projects, .others { grid-template-columns: 1fr; }
       .band { grid-template-columns: 1fr; }
     }
-    @media (prefers-reduced-motion: reduce) { .tile, .project, .button, .project-art img { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .tile, .project, .button, .project-art img, .theme-toggle { transition: none; } }
   </style>
 </head>
 <body>
@@ -172,6 +194,10 @@
         <a href="#repositories">Repositories</a>
         <a href="https://digiex.net/">Forums</a>
         <a href="https://github.com/Digiex">GitHub organisation</a>
+        <button class="theme-toggle" type="button" id="theme-toggle" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+          <span id="theme-label">Theme</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -225,5 +251,27 @@
       <span>Built from the Digiex organisation's repositories on {{built}}</span>
     </div>
   </footer>
+  <script>
+    // Theme toggle: automatic (the browser's), light, dark, in turn. The
+    // choice is remembered; automatic forgets it.
+    (function () {
+      var root = document.documentElement, button = document.getElementById("theme-toggle"),
+          label = document.getElementById("theme-label"), names = { "": "Automatic", light: "Light", dark: "Dark" },
+          next = { "": "light", light: "dark", dark: "" };
+      function show() {
+        var now = root.dataset.theme || "";
+        label.textContent = names[now] + " theme";
+        button.setAttribute("aria-label", "Theme: " + names[now].toLowerCase() + ". Change to " + names[next[now]].toLowerCase());
+      }
+      button.addEventListener("click", function () {
+        var theme = next[root.dataset.theme || ""];
+        if (theme) { root.dataset.theme = theme; } else { delete root.dataset.theme; }
+        try { if (theme) { localStorage.setItem("digiex-theme", theme); } else { localStorage.removeItem("digiex-theme"); } } catch (e) {}
+        show();
+      });
+      button.hidden = false;
+      show();
+    })();
+  </script>
 </body>
 </html>
