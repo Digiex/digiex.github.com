@@ -8,7 +8,8 @@
   <link rel="canonical" href="https://digiex.github.io/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#1e7cb3">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#43a6df">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e7cb3">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Digiex on GitHub">
   <meta property="og:description" content="Open source projects from the Digiex community, with their documentation.">
@@ -32,7 +33,7 @@
       --muted: #9aa5ad;
       --blue: #1e7cb3;
       --blue-hi: #2b8fca;
-      --link: #8fd1ff;
+      --link: #43a6df;
       --strong: #fff;
       --max: 1180px;
       color-scheme: dark;
@@ -40,13 +41,15 @@
     /* Light: the browser's choice (automatic), or picked with the toggle. */
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
-        --page: #eef1f3; --panel: #fff; --panel-2: #e3e8eb; --panel-3: #d2d9de; --line: #dde3e7;
-        --text: #1c2327; --muted: #56636c; --link: #13689e; --strong: #0f1417; color-scheme: light;
+        --page: #f7f7f7; --panel: #fff; --panel-2: #ececec; --panel-3: #dedede; --line: #e3e3e3;
+        --text: #141414; --muted: #6e6e6e; --link: #1c73a6; --strong: #141414;
+        --blue: #43a6df; --blue-hi: #3497d0; color-scheme: light;
       }
     }
     :root[data-theme="light"] {
-      --page: #eef1f3; --panel: #fff; --panel-2: #e3e8eb; --panel-3: #d2d9de; --line: #dde3e7;
-      --text: #1c2327; --muted: #56636c; --link: #13689e; --strong: #0f1417; color-scheme: light;
+      --page: #f7f7f7; --panel: #fff; --panel-2: #ececec; --panel-3: #dedede; --line: #e3e3e3;
+      --text: #141414; --muted: #6e6e6e; --link: #1c73a6; --strong: #141414;
+      --blue: #43a6df; --blue-hi: #3497d0; color-scheme: light;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }

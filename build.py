@@ -44,8 +44,9 @@ LANGUAGE_COLOURS = {
 }
 
 
-# Metro's tile colours, for the projects without a picture: Digiex's blue first.
-METRO = ["#1e7cb3", "#00a300", "#9f00a7", "#da532c", "#00aba9", "#b91d47", "#e3a21a", "#603cba"]
+# Metro's tile colours, for the projects without a picture: Digiex's blue first
+# (the theme's: lighter in the light theme, as on digiex.net).
+METRO = ["var(--blue)", "#00a300", "#9f00a7", "#da532c", "#00aba9", "#b91d47", "#e3a21a", "#603cba"]
 
 
 def api(path):
